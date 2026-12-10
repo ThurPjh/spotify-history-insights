@@ -80,3 +80,125 @@ input[type="file"] {
     background-color: #1ed760;
     transform: scale(1.03);
 }
+
+/* --- Estilos da Página de Resultado (Wrapped) --- */
+body.pagina-wrapped {
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.grid-wrapped {
+    width: 100%;
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    border-radius: 20px;
+    padding: 32px 26px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.destaque-verde {
+    background: linear-gradient(145deg, #1DB954, #0f6b2f);
+    color: #000000;
+}
+
+.destaque-verde p, .destaque-verde .tag {
+    color: #092914;
+}
+
+.destaque-roxo {
+    background: linear-gradient(145deg, #5038a0, #23164d);
+}
+
+.destaque-azul {
+    background: linear-gradient(145deg, #1e3264, #101b36);
+}
+
+.tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    line-height: 1.1;
+}
+
+.ranking {
+    list-style: none;
+    counter-reset: posicao;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ranking li {
+    counter-increment: posicao;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+.ranking li::before {
+    content: "#" counter(posicao);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #1ed760;
+    min-width: 28px;
+}
+
+.ranking li .nome {
+    flex: 1;
+    display: block;
+    color: #FFFFFF;
+}
+
+.ranking li .subtitulo {
+    display: block;
+    color: #B3B3B3;
+    font-size: 0.82rem;
+}
+
+.ranking li .detalhe {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #1ed760;
+    white-space: nowrap;
+}
+
+.acoes {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.botao-voltar {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid #535353;
+    border-radius: 50px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: bold;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.botao-voltar:hover {
+    border-color: #1DB954;
+    background-color: #1DB95422;
+}
