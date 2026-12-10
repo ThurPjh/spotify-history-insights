@@ -1,0 +1,82 @@
+/* Zera margens padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #121212 0%, #191414 60%, #1db95433 100%);
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+}
+
+.card-upload {
+    background-color: #181818;
+    border: 1px solid #282828;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #1DB954, #1ed760);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    color: #B3B3B3;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input[type="file"] {
+    background-color: #282828;
+    color: #B3B3B3;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px dashed #535353;
+    cursor: pointer;
+}
+
+.botao-arquivo {
+    display: none; /* Mantemos o input nativo visível por enquanto para mostrar o nome do arquivo selecionado sem JS */
+}
+
+.botao-enviar {
+    background-color: #1DB954;
+    color: #000000;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.botao-enviar:hover {
+    background-color: #1ed760;
+    transform: scale(1.03);
+}
