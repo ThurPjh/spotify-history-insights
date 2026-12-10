@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Wrapped Pronto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="pagina-wrapped">
+    
+    <main class="grid-wrapped">
+        
+        <!-- Cartão 1: Resumo de Tempo -->
+        <section class="card destaque-verde">
+            <span class="tag">TEMPO DE ESCUTA</span>
+            <h2>{{ total_minutos }} minutos</h2>
+            <p>Isso dá cerca de <strong>{{ total_horas }} horas</strong> ouvindo <strong>{{ total_artistas }}</strong> artistas diferentes.</p>
+        </section>
+
+        <!-- Cartão 2: Top 5 Artistas -->
+        <section class="card destaque-roxo">
+            <span class="tag">SEUS TOP ARTISTAS</span>
+            <ol class="ranking">
+                {% for artista in top_artistas %}
+                <li>
+                    <span class="nome">{{ artista.nome }}</span>
+                    <span class="detalhe">{{ artista.minutos }} min</span>
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+
+        <!-- Cartão 3: Top 5 Músicas -->
+        <section class="card destaque-azul">
+            <span class="tag">MÚSICAS NO REPEAT</span>
+            <ol class="ranking">
+                {% for musica in top_musicas %}
+                <li>
+                    <div>
+                        <strong class="nome">{{ musica.titulo }}</strong>
+                        <small class="subtitulo">{{ musica.artista }}</small>
+                    </div>
+                    <span class="detalhe">{{ musica.plays }}x ({{ musica.minutos }}m)</span>
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+
+        <div class="acoes">
+            <a href="/" class="botao-voltar">Enviar outro arquivo</a>
+        </div>
+
+    </main>
+</body>
+</html>
