@@ -4,17 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seu Wrapped Pronto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="pagina-wrapped">
-    
     <main class="grid-wrapped">
         
-        <!-- Cartão 1: Resumo de Tempo -->
-        <section class="card destaque-verde">
-            <span class="tag">TEMPO DE ESCUTA</span>
-            <h2>{{ total_minutos }} minutos</h2>
-            <p>Isso dá cerca de <strong>{{ total_horas }} horas</strong> ouvindo <strong>{{ total_artistas }}</strong> artistas diferentes.</p>
+        <!-- Cartão 1: Tempo Total (Destaque largo no topo) -->
+        <section class="card destaque-verde card-largo">
+            <div>
+                <span class="tag">TEMPO DE ESCUTA</span>
+                <h2>{{ "{:,}".format(total_minutos).replace(",", ".") }} minutos</h2>
+                <p>Isso equivale a <strong>{{ total_horas }} horas</strong> mergulhado em <strong>{{ total_artistas }}</strong> artistas diferentes.</p>
+            </div>
+            <div class="mini-stats">
+                <div class="stat-box">
+                    <strong>{{ "{:,}".format(total_plays).replace(",", ".") }}</strong>
+                    <span>faixas tocadas</span>
+                </div>
+                <div class="stat-box">
+                    <strong>{{ media_dia }} min</strong>
+                    <span>média por dia ativo</span>
+                </div>
+            </div>
         </section>
 
         <!-- Cartão 2: Top 5 Artistas -->
@@ -36,18 +50,18 @@
             <ol class="ranking">
                 {% for musica in top_musicas %}
                 <li>
-                    <div>
+                    <div class="info-musica">
                         <strong class="nome">{{ musica.titulo }}</strong>
                         <small class="subtitulo">{{ musica.artista }}</small>
                     </div>
-                    <span class="detalhe">{{ musica.plays }}x ({{ musica.minutos }}m)</span>
+                    <span class="detalhe">{{ musica.plays }} Vezes | {{ musica.minutos }}m</span>
                 </li>
                 {% endfor %}
             </ol>
         </section>
 
         <div class="acoes">
-            <a href="/" class="botao-voltar">Enviar outro arquivo</a>
+            <a href="/" class="botao-voltar">Enviar outros arquivos</a>
         </div>
 
     </main>
